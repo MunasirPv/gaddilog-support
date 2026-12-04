@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | GaddiLog</title>
+  <link rel="icon" type="image/png" href="../assets/gaddilog-mark.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand">
+        <img src="../assets/gaddilog-mark.png" alt="GaddiLog road and logbook mark" width="40" height="40">
+        <span>GaddiLog</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../" class="nav-link">Overview</a></li>
+          <li><a href="./" class="nav-link" aria-current="page">Privacy Policy</a></li>
+          <li><a href="../support/" class="nav-link">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content" tabindex="-1">
+    <div class="container">
+      <section class="hero-card" aria-labelledby="page-title">
+        <p class="eyebrow">Privacy Policy</p>
+        <h1 id="page-title">GaddiLog Privacy Policy</h1>
+        <p>
+          This policy explains how GaddiLog handles data on your device and when you choose to
+          use optional cloud backup or app store purchase features.
+        </p>
+        <div class="meta-row">
+          <span>Publisher: <strong>Munasir Pv</strong></span>
+          <span>Contact: <a href="mailto:munasirpv@gmail.com"><strong>munasirpv@gmail.com</strong></a></span>
+          <span>Last updated: December 2026</span>
+        </div>
+      </section>
+
+      <article class="card" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">1. Offline-First Design</h2>
+        <p>
+          GaddiLog is designed as an offline-first vehicle logbook. You do not need to create a
+          GaddiLog account to use the app, and GaddiLog does not include third-party advertising
+          or behavioral analytics SDKs.
+        </p>
+        <p>
+          Your vehicle records live in local storage on your phone. Network communication occurs
+          only when you explicitly use optional Google Drive backup/restore, verify or restore an
+          in-app purchase through the Apple App Store or Google Play, or open external resources
+          yourself.
+        </p>
+      </article>
+
+      <article class="card" aria-labelledby="local-data-heading">
+        <h2 id="local-data-heading">2. Data You Enter and Store Locally</h2>
+        <p>
+          All records you create in GaddiLog are stored locally on your device in an SQLite
+          database (<code>gaddilog.sqlite</code>) and local app preferences:
+        </p>
+        <ul>
+          <li>
+            <strong>Vehicle profiles:</strong> Vehicle name, registration number, vehicle type,
+            fuel type, current odometer reading, and Monsoon Mode preference.
+          </li>
+          <li>
+            <strong>Fuel and charging logs:</strong> Odometer reading, quantity and unit (litres,
+            kilograms, or kWh), price per unit, total cost, full-tank indicator, trip tag, and
+            timestamp.
+          </li>
+          <li>
+            <strong>Care and service history:</strong> Maintenance items, kilometre and day
+            intervals, Monsoon sensitivity, service odometer, service cost, notes, and optional
+            receipt reference.
+          </li>
+          <li>
+            <strong>Compliance document metadata:</strong> Document type (RC, Insurance, PUC,
+            Driving Licence, Permit), optional document number, and expiry date.
+          </li>
+          <li>
+            <strong>App state preferences:</strong> Active selected vehicle ID, local Pro
+            entitlement status, last backup and restore timestamps, and the account email saved
+            when you create an optional Google Drive backup upload.
+          </li>
+        </ul>
+      </article>
+
+      <article class="card" aria-labelledby="documents-heading">
+        <h2 id="documents-heading">3. Documents You Select (Glovebox Vault)</h2>
+        <p>
+          When you attach a document in the Glovebox using your device's file picker, GaddiLog
+          copies the selected PDF or image file (<code>.pdf</code>, <code>.jpg</code>,
+          <code>.jpeg</code>, <code>.png</code>, <code>.webp</code>, <code>.gif</code>,
+          <code>.bmp</code>, <code>.heic</code>, or <code>.heif</code>) into the app's private
+          <code>vault/</code> folder on your device so it remains viewable offline.
+        </p>
+      </article>
+
+      <article class="card" aria-labelledby="notifications-heading">
+        <h2 id="notifications-heading">4. Local Notifications</h2>
+        <p>
+          When you set an expiry date for a compliance document and grant notification permission,
+          GaddiLog schedules local reminders directly on your device (30, 7, and 1 day before
+          expiry). These reminders do not use a remote push-notification server.
+        </p>
+      </article>
+
+      <article class="card" aria-labelledby="exports-heading">
+        <h2 id="exports-heading">5. User-Triggered CSV and PDF Exports</h2>
+        <p>
+          When you request an export from Insights, GaddiLog generates a CSV spreadsheet or PDF
+          report covering your vehicle, fuel, care, and service records locally on your device
+          and presents your operating system's save-document dialog. Insights exports do not
+          include attached Glovebox document files; please retain your original documents
+          separately. Exported files are written only to the destination you choose; GaddiLog
+          does not upload exports or save copies in the background.
+        </p>
+      </article>
+
+      <article class="card" aria-labelledby="drive-heading">
+        <h2 id="drive-heading">6. Optional Google Drive Backup and Restore</h2>
+        <p>
+          Connecting Google Drive is completely optional, depends on build and app
+          configuration, and is separate from your device's built-in OS backups. Where Drive
+          backup is configured and you choose to sign in with Google inside Backup &amp; Restore:
+        </p>
+        <ul>
+          <li>
+            <strong>App-only Drive scope:</strong> GaddiLog requests only the
+            <code>https://www.googleapis.com/auth/drive.appdata</code> permission, which limits
+            access to GaddiLog's hidden app-specific folder (<code>appDataFolder</code>) in your
+            own Google Drive. GaddiLog cannot view, read, or modify your other Google Drive files.
+          </li>
+          <li>
+            <strong>Restoring a backup:</strong> When Google Drive sign-in is configured, any
+            signed-in user can check for and restore an existing GaddiLog backup from their
+            <code>appDataFolder</code>. Before replacing local data, GaddiLog downloads the
+            archive to a temporary staging area, verifies its manifest and SHA-256 file checksums,
+            and asks for your confirmation.
+          </li>
+          <li>
+            <strong>Creating and uploading a backup:</strong> Packaging and uploading a new backup
+            archive (<code>gaddilog-backup.zip</code>, containing your SQLite database snapshot,
+            Glovebox <code>vault/</code> files, and archive manifest) is limited to existing
+            entitled Pro users in this release.
+          </li>
+        </ul>
+        <p>
+          When you use this feature, your Google account authentication and backup archive are
+          transmitted directly to Google under your Google Account.
+        </p>
+      </article>
+
+      <article class="card" aria-labelledby="platform-backups-heading">
+        <h2 id="platform-backups-heading">7. Platform Device Backups and Document Exclusions</h2>
+        <p>
+          Independent of GaddiLog's optional Google Drive feature, Android and iOS manage their
+          own OS-level device backups according to your system settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Android:</strong> GaddiLog's Android backup configuration explicitly excludes
+            the <code>app_flutter/vault</code> directory (your attached Glovebox documents) from
+            Android cloud backups and device-to-device transfers. Other local app database and
+            preference files follow your Android Auto Backup settings.
+          </li>
+          <li>
+            <strong>iOS:</strong> GaddiLog marks the <code>Documents/vault</code> directory as
+            excluded from iCloud and iTunes device backups. Other local app data in the app
+            container follows your iOS device backup settings.
+          </li>
+        </ul>
+      </article>
+
+      <article class="card" aria-labelledby="purchases-heading">
+        <h2 id="purchases-heading">8. In-App Purchases (GaddiLog Pro)</h2>
+        <p>
+          When in-app purchases are offered, Apple App Store In-App Purchase or Google Play
+          Billing handles payment processing and billing details; GaddiLog does not collect or
+          store payment card information. The current release pauses new Pro purchases while
+          preserving any existing locally cached Pro entitlement and store purchase identifier so
+          existing entitled users keep access offline.
+        </p>
+      </article>
+
+      <article class="card" aria-labelledby="retention-heading">
+        <h2 id="retention-heading">9. Data Retention and Deletion</h2>
+        <ul>
+          <li>
+            <strong>On your device:</strong> Your records and attached documents remain on your
+            device until you delete individual items, vehicles, or documents in GaddiLog, replace
+            them via a confirmed Google Drive restore, or uninstall the app.
+          </li>
+          <li>
+            <strong>In your Google Drive:</strong> If you used optional Google Drive backup, the
+            archive remains in your own Google Drive <code>appDataFolder</code> until overwritten
+            by a newer backup or deleted through your Google Drive settings (Manage Apps &rarr;
+            GaddiLog). You can also sign out inside GaddiLog or revoke app access in your Google
+            Account permissions.
+          </li>
+          <li>
+            <strong>No developer server copies:</strong> Because <span class="mono">Munasir Pv</span>
+            does not operate a GaddiLog user-data server, we do not hold copies of your vehicle
+            records or documents.
+          </li>
+        </ul>
+      </article>
+
+      <article class="card" aria-labelledby="website-heading">
+        <h2 id="website-heading">10. Website Hosting (GitHub Pages)</h2>
+        <p>
+          Separate from the GaddiLog mobile app, this Privacy Policy and Support website is a
+          static site hosted on GitHub Pages. GaddiLog does not place cookies, analytics, or
+          third-party scripts on these pages. GitHub, Inc. may automatically collect standard
+          server request logs (such as IP address, browser user-agent, and access timestamps) to
+          deliver the site and maintain security under the GitHub Privacy Statement.
+        </p>
+      </article>
+
+      <article class="card" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">11. Contact</h2>
+        <p>
+          If you have questions about this Privacy Policy or how GaddiLog handles data, contact
+          <strong>Munasir Pv</strong> at
+          <a href="mailto:munasirpv@gmail.com" class="mono">munasirpv@gmail.com</a>.
+        </p>
+        <p>
+          For routine app help, please visit the <a href="../support/">Support page</a>.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>GaddiLog &middot; Published by <span class="mono">Munasir Pv</span></p>
+      <ul class="footer-links">
+        <li><a href="../">Overview</a></li>
+        <li><a href="../support/">Support</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
