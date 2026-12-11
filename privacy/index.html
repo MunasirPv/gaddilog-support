@@ -32,8 +32,9 @@
         <p class="eyebrow">Privacy Policy</p>
         <h1 id="page-title">GaddiLog Privacy Policy</h1>
         <p>
-          This policy explains how GaddiLog handles data on your device and when you choose to
-          use optional cloud backup or app store purchase features.
+          This policy explains how GaddiLog handles data on your device, when you choose to use
+          optional cloud backup or app store purchase features, and—in Android releases where
+          advertising is enabled—how Google AdMob and privacy choices work.
         </p>
         <div class="meta-row">
           <span>Publisher: <strong>Munasir Pv</strong></span>
@@ -46,14 +47,17 @@
         <h2 id="overview-heading">1. Offline-First Design</h2>
         <p>
           GaddiLog is designed as an offline-first vehicle logbook. You do not need to create a
-          GaddiLog account to use the app, and GaddiLog does not include third-party advertising
-          or behavioral analytics SDKs.
+          GaddiLog account to use the app, and GaddiLog does not include third-party behavioral
+          analytics SDKs. iOS releases, as well as Android releases where advertising is not
+          enabled, do not include or request third-party ads.
         </p>
         <p>
           Your vehicle records live in local storage on your phone. Network communication occurs
           only when you explicitly use optional Google Drive backup/restore, verify or restore an
-          in-app purchase through the Apple App Store or Google Play, or open external resources
-          yourself.
+          in-app purchase through the Apple App Store or Google Play, open external resources
+          yourself, or—solely in Android releases where advertising is enabled—check consent status
+          and load the Insights banner ad through Google's User Messaging Platform (UMP) and Google
+          AdMob (see <a href="#advertising-heading">Section 9</a>).
         </p>
       </article>
 
@@ -188,8 +192,93 @@
         </p>
       </article>
 
+      <article class="card" aria-labelledby="advertising-heading">
+        <h2 id="advertising-heading">9. Advertising and Privacy Choices (Ad-Enabled Android Builds)</h2>
+        <p>
+          Currently released versions of GaddiLog—and all iOS releases—do not enable or request
+          third-party ads. In Android releases where advertising is explicitly enabled, GaddiLog
+          integrates <strong>Google AdMob</strong> (the Google Mobile Ads SDK) and
+          <strong>Google's User Messaging Platform (UMP) SDK</strong> under the conditions below.
+        </p>
+
+        <h3>Banner Placement on Insights</h3>
+        <p>
+          In ad-enabled Android builds, GaddiLog includes a single non-blocking inline adaptive
+          banner slot (labeled <strong>SPONSORED</strong>) at the bottom of the scrollable
+          <strong>Insights</strong> tab. The banner slot stays collapsed until UMP indicates that
+          ads may be requested, the Mobile Ads SDK is initialized, and a banner ad finishes loading.
+        </p>
+
+        <h3>Consent Flow (UMP) and Garage Privacy Choices</h3>
+        <ul>
+          <li>
+            <strong>App launch check:</strong> When an ad-enabled Android build starts, GaddiLog
+            asks Google's UMP SDK to refresh consent information in the background without blocking
+            app startup or access to your vehicle logbook.
+          </li>
+          <li>
+            <strong>Consent prompt on Insights:</strong> When you visit the <strong>Insights</strong>
+            tab, if UMP indicates that a consent or privacy message form is required, GaddiLog loads
+            and presents that form before initializing the Mobile Ads SDK or requesting a banner ad.
+            GaddiLog initializes the Mobile Ads SDK and requests the Insights banner only when UMP
+            reports that ads may be requested.
+          </li>
+          <li>
+            <strong>Garage "Privacy choices" control:</strong> A <strong>Privacy choices</strong>
+            button appears on the <strong>Garage</strong> screen only in ad-enabled Android builds
+            when UMP reports that a privacy options entry point is required. Selecting
+            <strong>Privacy choices</strong> reopens the UMP privacy options form so you can review
+            or update your choices at any time. When UMP does not require a privacy options entry
+            point (and in iOS or non-ad-enabled releases), that button is not displayed.
+          </li>
+        </ul>
+
+        <h3>Data Google May Collect, Share, and Use</h3>
+        <p>
+          When an ad-enabled Android build initializes the Google Mobile Ads SDK to request ads,
+          Google's Mobile Ads SDK may automatically collect and share the following categories of
+          data for <strong>advertising, analytics, and fraud prevention</strong> purposes:
+        </p>
+        <ul>
+          <li>
+            <strong>IP address (approximate location):</strong> Your device's IP address, which
+            Google may use to estimate your device's general location.
+          </li>
+          <li>
+            <strong>User product interactions:</strong> App and ad interaction activity, including
+            app launches, taps, and video views.
+          </li>
+          <li>
+            <strong>Diagnostic information:</strong> App and SDK performance data, including crash
+            logs, app launch time, hang rate, and energy usage.
+          </li>
+          <li>
+            <strong>Device and account identifiers:</strong> Your device's Android Advertising ID,
+            App Set ID, and, if applicable, other identifiers related to signed-in accounts on the
+            device.
+          </li>
+        </ul>
+        <p>
+          According to Google's Mobile Ads SDK documentation, data collected by the SDK is encrypted
+          in transit using Transport Layer Security (TLS), and you can reset or delete your Android
+          Advertising ID in your Android device settings. For details on how Google handles this
+          data, see
+          <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and
+          <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>.
+        </p>
+
+        <h3>Your Vehicle Data Remains Separate on Your Device</h3>
+        <p>
+          Your GaddiLog vehicle profiles, fuel and charging logs, care and service history,
+          compliance document metadata, attached Glovebox Vault files, and optional Google Drive
+          backup details stay separate on your device (or in your own Google Drive if you use
+          optional backups). GaddiLog does not attach or send your logbook records, documents, or
+          precise device location in AdMob ad requests.
+        </p>
+      </article>
+
       <article class="card" aria-labelledby="retention-heading">
-        <h2 id="retention-heading">9. Data Retention and Deletion</h2>
+        <h2 id="retention-heading">10. Data Retention and Deletion</h2>
         <ul>
           <li>
             <strong>On your device:</strong> Your records and attached documents remain on your
@@ -204,6 +293,12 @@
             Account permissions.
           </li>
           <li>
+            <strong>Advertising and consent state (ad-enabled Android builds):</strong> Consent
+            state stored on your device by Google's UMP SDK remains until updated through the
+            privacy form or cleared with app data or uninstallation. Data collected by Google
+            through AdMob is retained by Google under Google's Privacy Policy.
+          </li>
+          <li>
             <strong>No developer server copies:</strong> Because <span class="mono">Munasir Pv</span>
             does not operate a GaddiLog user-data server, we do not hold copies of your vehicle
             records or documents.
@@ -212,7 +307,7 @@
       </article>
 
       <article class="card" aria-labelledby="website-heading">
-        <h2 id="website-heading">10. Website Hosting (GitHub Pages)</h2>
+        <h2 id="website-heading">11. Website Hosting (GitHub Pages)</h2>
         <p>
           Separate from the GaddiLog mobile app, this Privacy Policy and Support website is a
           static site hosted on GitHub Pages. GaddiLog does not place cookies, analytics, or
@@ -223,7 +318,7 @@
       </article>
 
       <article class="card" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">11. Contact</h2>
+        <h2 id="contact-heading">12. Contact</h2>
         <p>
           If you have questions about this Privacy Policy or how GaddiLog handles data, contact
           <strong>Munasir Pv</strong> at
